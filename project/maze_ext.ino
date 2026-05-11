@@ -96,14 +96,9 @@ void loop() {
   int L = detect(0); int F = detect(1); int R = detect(2);
 
   if (L && R) {
-	if (in) {}
-  } else {
-	in = 0; hugRight(F, R);
-  }
-
-  if (L && R) {
     if (!in) { delay(300); in = 1; } // delay make sure robot move into the corridor at the center of the first cell
 		else if (!F || in) { corridor(F); } // in make sure that it don't uturn when there's F 
     else if (F) { uTurn(); in = 0; } 
-  } else { in = 0; hugRight(F, R); }
+  } 
+  else { in = 0; hugRight(F, R); }
 }
